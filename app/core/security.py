@@ -1,4 +1,6 @@
 from datetime import UTC, datetime, timedelta
+from hashlib import sha256
+from secrets import token_urlsafe
 from typing import Any
 from uuid import UUID
 
@@ -30,3 +32,15 @@ def create_access_token(subject: UUID, extra_claims: dict[str, Any] | None = Non
         payload.update(extra_claims)
 
     return jwt.encode(payload, settings.jwt_secret, algorithm=ALGORITHM)
+
+
+def create_opaque_token() -> str:
+    return token_urlsafe(48)
+
+
+def hash_token(token: str) -> str:
+    return sha256(token.encode("utf-8")).hexdigest()
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC)

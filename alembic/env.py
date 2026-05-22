@@ -5,8 +5,11 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 from app.core.config import settings
 from app.db.base import Base
+from app.modules.audit.models import AuditLog
+from app.modules.auth.models import EmailVerificationToken, PasswordResetToken, UserSession
 from app.modules.branches.models import Branch
 from app.modules.companies.models import Company
+from app.modules.permissions.models import Permission, Role, RolePermission, UserRole
 from app.modules.users.models import User
 
 config = context.config
@@ -17,7 +20,19 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-_models = (Branch, Company, User)
+_models = (
+    AuditLog,
+    Branch,
+    Company,
+    EmailVerificationToken,
+    PasswordResetToken,
+    Permission,
+    Role,
+    RolePermission,
+    User,
+    UserRole,
+    UserSession,
+)
 
 
 def run_migrations_offline() -> None:
