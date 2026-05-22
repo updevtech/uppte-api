@@ -5,11 +5,20 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 from app.core.config import settings
 from app.db.base import Base
+from app.modules.appointments.models import Appointment
 from app.modules.audit.models import AuditLog
 from app.modules.auth.models import EmailVerificationToken, PasswordResetToken, UserSession
 from app.modules.branches.models import Branch
 from app.modules.companies.models import Company
+from app.modules.customers.models import Customer
+from app.modules.finance.models import FinanceEntry
+from app.modules.orders.models import Order
 from app.modules.permissions.models import Permission, Role, RolePermission, UserRole
+from app.modules.pets.models import Pet
+from app.modules.products.models import Product
+from app.modules.professionals.models import Professional
+from app.modules.recurrences.models import Recurrence
+from app.modules.services.models import PetService
 from app.modules.users.models import User
 
 config = context.config
@@ -22,11 +31,20 @@ target_metadata = Base.metadata
 
 _models = (
     AuditLog,
+    Appointment,
     Branch,
     Company,
+    Customer,
     EmailVerificationToken,
+    FinanceEntry,
+    Order,
     PasswordResetToken,
+    Pet,
+    PetService,
     Permission,
+    Product,
+    Professional,
+    Recurrence,
     Role,
     RolePermission,
     User,

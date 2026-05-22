@@ -6,7 +6,23 @@ from app.main import app
 def test_admin_routes_require_authentication() -> None:
     client = TestClient(app)
 
-    for path in ("/api/v1/users", "/api/v1/companies", "/api/v1/branches", "/api/v1/me"):
+    protected_paths = (
+        "/api/v1/users",
+        "/api/v1/companies",
+        "/api/v1/branches",
+        "/api/v1/me",
+        "/api/v1/customers",
+        "/api/v1/pets",
+        "/api/v1/products",
+        "/api/v1/services",
+        "/api/v1/professionals",
+        "/api/v1/appointments",
+        "/api/v1/orders",
+        "/api/v1/recurrences",
+        "/api/v1/finance",
+    )
+
+    for path in protected_paths:
         response = client.get(path)
         assert response.status_code == 401
 
