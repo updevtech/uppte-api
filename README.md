@@ -21,6 +21,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 docker compose up -d postgres
 alembic upgrade head
+python scripts/seed_permissions.py
 fastapi dev app/main.py
 ```
 

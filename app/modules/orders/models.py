@@ -19,3 +19,16 @@ class Order(Base, IdMixin, TimestampMixin):
     payment_status: Mapped[str] = mapped_column(String(40), default="pending")
     fulfillment_status: Mapped[str] = mapped_column(String(40), default="new")
     status: Mapped[str] = mapped_column(String(40), default="active")
+
+
+class OrderItem(Base, IdMixin, TimestampMixin):
+    __tablename__ = "order_items"
+
+    order_id: Mapped[UUID] = mapped_column(PgUUID(as_uuid=True), ForeignKey("orders.id"), index=True)
+    company_id: Mapped[UUID] = mapped_column(PgUUID(as_uuid=True), ForeignKey("companies.id"), index=True)
+    product_id: Mapped[UUID | None] = mapped_column(PgUUID(as_uuid=True), ForeignKey("products.id"), index=True)
+    service_id: Mapped[UUID | None] = mapped_column(PgUUID(as_uuid=True), ForeignKey("pet_services.id"), index=True)
+    description: Mapped[str] = mapped_column(String(180), nullable=False)
+    quantity: Mapped[int] = mapped_column(default=1)
+    unit_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=0)
+    total: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=0)

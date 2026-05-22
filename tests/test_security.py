@@ -17,6 +17,8 @@ def test_admin_routes_require_authentication() -> None:
         "/api/v1/services",
         "/api/v1/professionals",
         "/api/v1/appointments",
+        "/api/v1/appointments/availability",
+        "/api/v1/appointments/blocks",
         "/api/v1/orders",
         "/api/v1/recurrences",
         "/api/v1/finance",

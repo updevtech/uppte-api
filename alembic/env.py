@@ -5,14 +5,14 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 from app.core.config import settings
 from app.db.base import Base
-from app.modules.appointments.models import Appointment
+from app.modules.appointments.models import Appointment, ScheduleAvailability, ScheduleBlock
 from app.modules.audit.models import AuditLog
 from app.modules.auth.models import EmailVerificationToken, PasswordResetToken, UserSession
 from app.modules.branches.models import Branch
 from app.modules.companies.models import Company
 from app.modules.customers.models import Customer
 from app.modules.finance.models import FinanceEntry
-from app.modules.orders.models import Order
+from app.modules.orders.models import Order, OrderItem
 from app.modules.permissions.models import Permission, Role, RolePermission, UserRole
 from app.modules.pets.models import Pet
 from app.modules.products.models import Product
@@ -38,6 +38,7 @@ _models = (
     EmailVerificationToken,
     FinanceEntry,
     Order,
+    OrderItem,
     PasswordResetToken,
     Pet,
     PetService,
@@ -47,6 +48,8 @@ _models = (
     Recurrence,
     Role,
     RolePermission,
+    ScheduleAvailability,
+    ScheduleBlock,
     User,
     UserRole,
     UserSession,
