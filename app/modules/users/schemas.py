@@ -1,15 +1,17 @@
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+from app.core.permissions import RoleCode
 
 
 class UserCreate(BaseModel):
     name: str
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8)
     phone: str | None = None
     company_id: UUID | None = None
-    role: str = "owner"
+    role: RoleCode = RoleCode.ATTENDANT
 
 
 class UserRead(BaseModel):

@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 
 
 class SignupRequest(BaseModel):
@@ -8,13 +8,13 @@ class SignupRequest(BaseModel):
     company_name: str
     email: EmailStr
     phone: str | None = None
-    password: str
+    password: str = Field(min_length=8)
     plan: str = "Growth"
 
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8)
 
 
 class TokenResponse(BaseModel):

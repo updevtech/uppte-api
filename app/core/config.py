@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,6 +24,20 @@ class Settings(BaseSettings):
     supabase_url: str | None = None
     supabase_service_role_key: str | None = None
     supabase_storage_bucket: str = "uppet"
+
+    @model_validator(mode="after")
+    def validate_production_security(self) -> "Settings":
+        if self.environment.lower() in {"production", "prod"}:
+            insecure_values = {
+                "change-this-access-secret",
+                "change-this-refresh-secret",
+                "",
+            }
+            if self.jwt_secret in insecure_values or self.jwt_refresh_secret in insecure_values:
+                raise ValueError("JWT secrets must be configured for production.")
+            if self.debug:
+                raise ValueError("DEBUG must be false in production.")
+        return self
 
 
 @lru_cache

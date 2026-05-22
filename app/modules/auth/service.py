@@ -1,7 +1,7 @@
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.core.security import create_access_token, verify_password
+from app.core.security import create_access_token, hash_password, verify_password
 from app.modules.auth.schemas import LoginRequest, SignupRequest
 from app.modules.companies.models import Company
 from app.modules.users.models import User
@@ -18,8 +18,6 @@ def signup(db: Session, data: SignupRequest) -> User:
     company = Company(name=data.company_name, plan=data.plan)
     db.add(company)
     db.flush()
-
-    from app.core.security import hash_password
 
     user = User(
         company_id=company.id,
@@ -41,6 +39,11 @@ def login(db: Session, data: LoginRequest) -> str:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Email ou senha invalidos.",
+        )
+    if user.status != "active":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Usuario inativo ou bloqueado.",
         )
 
     return create_access_token(user.id, {"role": user.role, "company_id": str(user.company_id)})

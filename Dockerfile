@@ -14,6 +14,9 @@ COPY app ./app
 COPY alembic.ini ./
 COPY alembic ./alembic
 
+RUN adduser --disabled-password --gecos "" appuser && chown -R appuser:appuser /app
+USER appuser
+
 EXPOSE 8000
 
 CMD ["fastapi", "run", "app/main.py", "--port", "8000"]

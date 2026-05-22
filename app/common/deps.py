@@ -21,8 +21,9 @@ def get_current_user(
 ) -> User:
     try:
         payload = jwt.decode(token, settings.jwt_secret, algorithms=[ALGORITHM])
+        token_type = payload.get("type")
         subject = payload.get("sub")
-        if subject is None:
+        if subject is None or token_type != "access":
             raise ValueError
         user_id = UUID(subject)
     except (JWTError, ValueError):
@@ -36,6 +37,11 @@ def get_current_user(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Usuario nao encontrado.",
+        )
+    if user.status != "active":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Usuario inativo ou bloqueado.",
         )
     return user
 
