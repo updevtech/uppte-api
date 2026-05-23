@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     jwt_refresh_secret: str = "change-this-refresh-secret"
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7
+    global_rate_limit_per_minute: int = 600
+    max_concurrent_requests: int = 100
 
     email_from: str = "contato@uppet.com"
     resend_api_key: str | None = None
@@ -37,6 +39,8 @@ class Settings(BaseSettings):
                 raise ValueError("JWT secrets must be configured for production.")
             if self.debug:
                 raise ValueError("DEBUG must be false in production.")
+            if self.global_rate_limit_per_minute <= 0 or self.max_concurrent_requests <= 0:
+                raise ValueError("Traffic protection limits must be enabled in production.")
         return self
 
 
